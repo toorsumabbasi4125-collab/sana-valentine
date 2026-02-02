@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>For Sana 🌷</title>
+
+  <style>
+    :root{
+      --pink:#ff5c8a;
+      --soft:#ffeef3;
+      --text:#444;
+      --card:#ffffffcc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      overflow:hidden;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #fff 0%, var(--soft) 45%, #ffd7e4 100%);
+      color: var(--text);
+    }
+
+    /* main container (mobile-perfect) */
+    .wrap{
+      position:relative;
+      z-index:2;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 24px 16px;
+    }
+
+    .card{
+      width:min(520px, 92vw);
+      background: var(--card);
+      border: 1px solid #ffd0dd;
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 40px rgba(255, 92, 138, 0.18);
+      text-align:center;
+      backdrop-filter: blur(8px);
+    }
+
+    h1{
+      margin: 6px 0 8px;
+      color: var(--pink);
+      font-size: clamp(26px, 5vw, 34px);
+      letter-spacing: .2px;
+    }
+
+    .sub{
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 1.5;
+      opacity: .92;
+    }
+
+    .shayr{
+      margin: 14px auto 18px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px dashed #ffb7c9;
+      line-height: 1.65;
+      font-size: 15px;
+      text-align: center;
+      white-space: pre-line;
+    }
+
+    .question{
+      margin: 8px 0 16px;
+      font-size: clamp(18px, 4.2vw, 22px);
+      font-weight: 700;
+      color:#333;
+    }
+
+    .btnrow{
+      display:flex;
+      justify-content:center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    button{
+      border:0;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor:pointer;
+      transform: translateZ(0);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .08s ease;
+    }
+    button:active{ transform: scale(.98); }
+
+    #yes{
+      background: var(--pink);
+      color:#fff;
+      box-shadow: 0 10px 20px rgba(255,92,138,.25);
+      min-width: 140px;
+    }
+
+    #no{
+      position: fixed; /* important: works on mobile too */
+      left: 56%;
+      top: 70%;
+      background: #9a9a9a;
+      color:#fff;
+      min-width: 120px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.12);
+    }
+
+    .tiny{
+      margin-top: 14px;
+      font-size: 13px;
+      opacity: .75;
+      line-height: 1.4;
+    }
+
+    .musicBtn{
+      margin-top: 10px;
+      width: 100%;
+      background: #fff;
+      border: 1px solid #ffc2d1;
+      color: #c03a62;
+      font-weight: 800;
+    }
+
+    /* flower layer */
+    .flowers{
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow:hidden;
+    }
+
+    .flower{
+      position: absolute;
+      top: -10vh;
+      font-size: var(--size, 22px);
+      opacity: var(--op, .9);
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,.08));
+      animation: fall var(--dur, 8s) linear infinite;
+      transform: translate3d(0,0,0);
+    }
+
+    @keyframes fall{
+      0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+      100% { transform: translate3d(0, 112vh, 0) rotate(360deg); }
+    }
+
+    /* hidden youtube iframe (loaded, then user taps to start/unmute) */
+    .ytWrap{
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -9999px;
+      top: -9999px;
+      overflow:hidden;
+    }
+
+    /* success screen */
+    .success{
+      padding: 14px 0 0;
+    }
+    .big{
+      font-size: clamp(22px, 5vw, 28px);
+      color: var(--pink);
+      font-weight: 900;
+      margin: 8px 0 10px;
+    }
+    .msg{
+      font-size: 17px;
+      line-height: 1.65;
+      margin: 8px 0 0;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- flowers -->
+  <div class="flowers" id="flowers"></div>
+
+  <!-- youtube iframe (Shayad - Love Aaj Kal) -->
+  <div class="ytWrap">
+    <iframe
+      id="yt"
+      width="1"
+      height="1"
+      src="https://www.youtube.com/embed/MJyKN-8UncM?autoplay=0&mute=1&loop=1&playlist=MJyKN-8UncM&controls=0&rel=0"
+      title="background music"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <div class="wrap">
+    <div class="card" id="card">
+      <h1>🌷 Sana Tariq 🌷</h1>
+      <p class="sub">
+        I made something small…<br/>
+        because you love small loving gestures 💗
+      </p>
+
+      <div class="shayr">
+That meny kb kha mjhy gulab dijye
+Ya phir muhabat sy nawaz dijye
+Aj bht udass h dill
+Ghair ban k hi sahi ek br to awaz dijye..
+      </div>
+
+      <div class="question">Will you be my Valentine?</div>
+
+      <div class="btnrow">
+        <button id="yes">Yes 💕</button>
+        <button id="no">No 🙈</button>
+      </div>
+
+      <button class="musicBtn" id="musicBtn">Play Music 🎶 (tap once)</button>
+
+      <div class="tiny">
+        (Mobile tip: if the “No” button runs away, it means it’s shy too 😅)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1) Lots of flowers
+    const flowerEmojis = ["🌸","🌷","💐","🌺","🌼","🪷","🥀","🌹"];
+    const flowers = document.getElementById("flowers");
+
+    function spawnFlowers(count=60){
+      for(let i=0;i<count;i++){
+        const f = document.createElement("div");
+        f.className = "flower";
+        f.textContent = flowerEmojis[Math.floor(Math.random()*flowerEmojis.length)];
+
+        const left = Math.random()*100;
+        const size = 16 + Math.random()*18;     // 16–34px
+        const dur  = 6 + Math.random()*8;       // 6–14s
+        const delay= Math.random()*6;           // 0–6s
+        const op   = 0.55 + Math.random()*0.45; // 0.55–1
+
+        f.style.left = left + "vw";
+        f.style.setProperty("--size", size + "px");
+        f.style.setProperty("--dur", dur + "s");
+        f.style.setProperty("--op", op);
+        f.style.animationDelay = delay + "s";
+
+        flowers.appendChild(f);
+      }
+    }
+    spawnFlowers(85); // lots of flowers
+
+    // 2) Shy "No" button (moves away on hover + touch)
+    const noBtn = document.getElementById("no");
+
+    function moveNo(){
+      const padding = 16;
+      const btnW = noBtn.offsetWidth || 120;
+      const btnH = noBtn.offsetHeight || 44;
+
+      const maxX = window.innerWidth - btnW - padding;
+      const maxY = window.innerHeight - btnH - padding;
+
+      // keep it in lower-ish area mostly (gentle & playful)
+      const x = padding + Math.random() * maxX;
+      const y = (window.innerHeight * 0.45) + Math.random() * (maxY - window.innerHeight * 0.45);
+
+      // smooth move
+      noBtn.style.transition = "left .18s ease, top .18s ease";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+
+    // 3) Yes click => cute message
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+
+    yesBtn.addEventListener("click", ()=>{
+      card.innerHTML = `
+        <div class="success">
+          <div class="big">💖 Thank you, Sana 💖</div>
+          <p class="msg">
+            You just made this day brighter ✨<br><br>
+            I promise nothing loud…<br>
+            just small smiles, gentle care,<br>
+            and little moments that feel safe 🌷
+          </p>
+          <p class="msg" style="margin-top:14px;">
+            Happy Valentine’s 💌
+          </p>
+        </div>
+      `;
+    });
+
+    // 4) Background music (YouTube) — requires user tap
+    const musicBtn = document.getElementById("musicBtn");
+    const yt = document.getElementById("yt");
+    let musicOn = false;
+
+    musicBtn.addEventListener("click", ()=>{
+      // Start playing (still muted at first), then unmute by reloading as unmuted autoplay.
+      // This works better across phones.
+      if(!musicOn){
+        yt.src = "https://www.youtube.com/embed/MJyKN-8UncM?autoplay=1&mute=0&loop=1&playlist=MJyKN-8UncM&controls=0&rel=0";
+        musicBtn.textContent = "Music Playing 🎶";
+        musicOn = true;
+      } else {
+        // toggle off
+        yt.src = "https://www.youtube.com/embed/MJyKN-8UncM?autoplay=0&mute=1&loop=1&playlist=MJyKN-8UncM&controls=0&rel=0";
+        musicBtn.textContent = "Play Music 🎶 (tap once)";
+        musicOn = false;
+      }
+    });
+  </script>
+</body>
+</html>
